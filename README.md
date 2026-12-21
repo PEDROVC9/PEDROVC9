@@ -28,6 +28,12 @@ Most parity reports stop being read, because most of what they flag is not a bre
 
 21 kinds of finding · 332 tests · Linux and Windows on every commit · no runtime dependencies
 
+**[direct-booking-check](https://github.com/PEDROVC9/direct-booking-check)** — reads a hotel's own website once and reports what is pushing its guests towards the OTAs.
+
+An agency takes fifteen to twenty-five per cent of every room it sells. The hotel's own website takes none. What decides which of the two a guest ends up using is a handful of things nobody in the building owns: whether a search engine can tell the page is a hotel at all, whether a shared link arrives with a photograph or as a bare URL, whether the German version of the site competes with the English one instead of pointing at it, and which booking engine the guest actually lands in. The first real hotel site I pointed it at was loading two different booking engines on the same page — whichever one the guest reaches, half the record of how they got there is sitting in the other.
+
+37 checks in five groups · 336 tests · Linux and Windows on every commit · one request, no crawling
+
 **[meridiano-arnes](https://github.com/PEDROVC9/meridiano-arnes)** — a statistical validation harness: six rejection criteria, each with the tests that prove it measures what it claims to.
 
 It publishes the method, not a result. The honest summary is that it rejected three of the four hypotheses it was built to test, and that none of them passed all six gates. That is what the harness is for.
@@ -49,7 +55,7 @@ It publishes the method, not a result. The honest summary is that it rejected th
 
 ### How I work
 
-All four repositories run their full test suite on Linux and Windows on every commit, and each one documents what its own review found wrong — a duplicate column that was silently dropping data, five errors in verification code that was supposed to be the thing doing the checking, a `0.00` in a rate export read as the cheapest room in the hotel, and a missing request parameter that made a property's every room look uncategorised while nothing failed.
+All five repositories run their full test suite on Linux and Windows on every commit, and each one documents what its own review found wrong — a duplicate column that was silently dropping data, five errors in verification code that was supposed to be the thing doing the checking, a `0.00` in a rate export read as the cheapest room in the hotel, a request header of my own that sent hotel websites into a redirect loop so the tool called a working site unreadable, and a missing request parameter that made a property's every room look uncategorised while nothing failed.
 
 That last one is the one I would want to be asked about. The fix was not adding the parameter. The fix was a check that stands the others down and says *I could not join these two things, so I am not going to accuse you of anything* — because the difference between "your hotel is broken" and "my request was wrong" is the difference between a client who trusts you and one who does not.
 
