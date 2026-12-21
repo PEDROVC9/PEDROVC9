@@ -37,4 +37,4 @@ It publishes the method, not a result. The honest summary is that it rejected th
 
 Both repositories run their full test suite on Linux and Windows on every commit, and both document what their own review found wrong — a duplicate column that was silently dropping data, five errors found in verification code that was supposed to be the thing doing the checking. I would rather publish the mistakes than a clean story, because the clean story is the one nobody can check.
 
-[LinkedIn](https://www.linkedin.com/in/pedro-jose-vargas-caro-9b800641b/)
+[LinkedIn](https://www.linkedin.com/in/pedrovargascaro)
