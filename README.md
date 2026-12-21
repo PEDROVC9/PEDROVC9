@@ -14,6 +14,14 @@ The checks are not theoretical. They are the failures that reach the front desk 
 
 21 checks · 218 tests · Linux and Windows on every commit · no runtime dependencies
 
+**[mews-property-check](https://github.com/PEDROVC9/mews-property-check)** — reads a live property out of the [Mews Connector API](https://docs.mews.com/connector-api) and reports what is going to cause trouble.
+
+A property that is configured wrongly does not throw an error. It sells. A room category with nothing behind it takes bookings all summer and fails at the desk on the day of arrival; a rate derived from a base rate somebody switched off is still in the list, priced from nothing. Every check here is a thing that can be true while every API call returns 200.
+
+Reading the property was the harder half: paging to the end of every collection, treating `429` as normal operation on a shared environment, and knowing that `401` means a token set has been reset rather than that the hotel is unreachable.
+
+25 kinds of finding · 203 tests · runs against the public Mews demo property with no setup
+
 **[rate-parity-check](https://github.com/PEDROVC9/rate-parity-check)** — compares what the OTAs charge for a hotel's rooms against what the hotel charges, and only calls it a breach when the two offers are the same product.
 
 Most parity reports stop being read, because most of what they flag is not a breach: a prepaid room-only rate held up against a flexible bed-and-breakfast rate is two products at two prices. This one compares only when the stay date, room, occupancy, board basis, cancellation terms, minimum stay, currency and tax basis all agree, and names the attribute that stopped it when they do not. It also reports what no parity report mentions — the channel that displays a higher price and leaves you less, once commission is off.
@@ -41,6 +49,10 @@ It publishes the method, not a result. The honest summary is that it rejected th
 
 ### How I work
 
-All three repositories run their full test suite on Linux and Windows on every commit, and each one documents what its own review found wrong — a duplicate column that was silently dropping data, five errors in verification code that was supposed to be the thing doing the checking, a `0.00` in a rate export read as the cheapest room in the hotel. I would rather publish the mistakes than a clean story, because the clean story is the one nobody can check.
+All four repositories run their full test suite on Linux and Windows on every commit, and each one documents what its own review found wrong — a duplicate column that was silently dropping data, five errors in verification code that was supposed to be the thing doing the checking, a `0.00` in a rate export read as the cheapest room in the hotel, and a missing request parameter that made a property's every room look uncategorised while nothing failed.
+
+That last one is the one I would want to be asked about. The fix was not adding the parameter. The fix was a check that stands the others down and says *I could not join these two things, so I am not going to accuse you of anything* — because the difference between "your hotel is broken" and "my request was wrong" is the difference between a client who trusts you and one who does not.
+
+I would rather publish the mistakes than a clean story, because the clean story is the one nobody can check.
 
 [LinkedIn](https://www.linkedin.com/in/pedrovargascaro)
