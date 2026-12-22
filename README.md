@@ -34,6 +34,12 @@ An agency takes fifteen to twenty-five per cent of every room it sells. The hote
 
 37 checks in five groups · 336 tests · Linux and Windows on every commit · one request, no crawling
 
+**[hotel-copy-check](https://github.com/PEDROVC9/hotel-copy-check)** — reads a hotel's own website and reports how much of the writing would fit any hotel.
+
+Take four hotel websites on the same stretch of coast, cut out the names and shuffle the paragraphs. Almost nobody could put them back. That is a selling problem before it is a writing one, and it is the thing this measures. Everything rests on one idea: an *anchor*, a token a reader could go and check — a figure, a place, a time, a way to ask something. A sentence with none is *portable*: lift it onto a competitor's site and nobody notices. What it does **not** do is claim to detect AI, and the README says so in its second line. No honest tool does. It measures how little the text says, which is why machine-made copy trips it — and so does copy a person wrote to a template, which reads exactly as badly and needs the same work.
+
+31 checks in five groups · 241 tests · Linux and Windows on every commit · no runtime dependencies
+
 **[meridiano-arnes](https://github.com/PEDROVC9/meridiano-arnes)** — a statistical validation harness: six rejection criteria, each with the tests that prove it measures what it claims to.
 
 It publishes the method, not a result. The honest summary is that it rejected three of the four hypotheses it was built to test, and that none of them passed all six gates. That is what the harness is for.
@@ -55,7 +61,7 @@ It publishes the method, not a result. The honest summary is that it rejected th
 
 ### How I work
 
-All five repositories run their full test suite on Linux and Windows on every commit, and each one documents what its own review found wrong — a duplicate column that was silently dropping data, five errors in verification code that was supposed to be the thing doing the checking, a `0.00` in a rate export read as the cheapest room in the hotel, a request header of my own that sent hotel websites into a redirect loop so the tool called a working site unreadable, and a missing request parameter that made a property's every room look uncategorised while nothing failed.
+All six repositories run their full test suite on Linux and Windows on every commit, and each one documents what its own review found wrong — a duplicate column that was silently dropping data, five errors in verification code that was supposed to be the thing doing the checking, a `0.00` in a rate export read as the cheapest room in the hotel, a request header of my own that sent hotel websites into a redirect loop so the tool called a working site unreadable, a capital-letter rule that let the emptiest headline in my own test set sail through as four names, and a missing request parameter that made a property's every room look uncategorised while nothing failed.
 
 That last one is the one I would want to be asked about. The fix was not adding the parameter. The fix was a check that stands the others down and says *I could not join these two things, so I am not going to accuse you of anything* — because the difference between "your hotel is broken" and "my request was wrong" is the difference between a client who trusts you and one who does not.
 
